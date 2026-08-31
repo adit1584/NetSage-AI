@@ -1,6 +1,8 @@
 # NetSage AI: Demo Scenario Walkthrough & Presentation Script
 
 **Project**: NetSage AI - Automated Network Diagnostic Platform  
+**GitHub Repository**: [https://github.com/adit1584/NetSage-AI](https://github.com/adit1584/NetSage-AI)  
+**Demo Video**: `demo_walkthrough.webp` (Project Root) & `docs/demo_walkthrough.webp`  
 **Target Scenario**: Use Case UC-01 - Inter-VLAN Routing Failure & Verification  
 **Duration**: 5 - 10 Minutes  
 **Target Audience**: Lab Instructors, Network Engineers, Evaluators  

@@ -5,6 +5,7 @@
 **System Name**: NetSage AI  
 **Domain**: Cisco Lab Networks (Cisco Packet Tracer / Cisco IOS)  
 **Safety Principle**: Mandatory Human-in-the-Loop (HITL) Verification  
+**GitHub Repository**: [https://github.com/adit1584/NetSage-AI](https://github.com/adit1584/NetSage-AI)  
 **Deliverable Type**: Industry Problem Statement Summary Documentation  
 **Primary Solution File**: `Industry_Problem_Statement_Solution_NetSageAI.pkt`  
 

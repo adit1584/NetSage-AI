@@ -2,6 +2,12 @@
 
 > **Applied AI + Network Troubleshooting with Mandatory Human-in-the-Loop (HITL) Review**
 
+[![GitHub Repository](https://img.shields.io/badge/GitHub-Repository-181717?style=flat&logo=github)](https://github.com/adit1584/NetSage-AI)
+[![Streamlit](https://img.shields.io/badge/Streamlit-App-FF4B4B?style=flat&logo=streamlit)](https://github.com/adit1584/NetSage-AI)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-blue?style=flat&logo=python)](https://github.com/adit1584/NetSage-AI)
+
+**Repository URL**: [https://github.com/adit1584/NetSage-AI](https://github.com/adit1584/NetSage-AI)
+
 NetSage AI is an AI-assisted network troubleshooting and automated remediation assistant designed for Cisco Packet Tracer lab environments and enterprise campus networks. It analyzes user symptoms and captured Cisco IOS `show` command outputs, extracts evidence across OSI layers, suggests deterministic and LLM-assisted remediation scripts, and requires a human operator to approve, edit, or reject fixes before deployment.
 
 ---
@@ -24,6 +30,7 @@ NetSage AI is an AI-assisted network troubleshooting and automated remediation a
    - Visual analytics tracking AI-Human agreement rate (70-76%), override frequency, and 5 in-depth case studies of human corrections.
 6. **Interactive Demo Mode (`docs/demo_walkthrough.md`)**:
    - 5-to-10 minute presentation walkthrough for Use Case UC-01 (Inter-VLAN Sub-Interface Shutdown).
+   - Demo recording included in repository: [`demo_walkthrough.webp`](demo_walkthrough.webp) and screenshots in [`docs/media/`](docs/media/).
 
 ---
 

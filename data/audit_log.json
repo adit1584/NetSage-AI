@@ -635,5 +635,64 @@
     ],
     "verification_status": "Verified Working",
     "agreement_match": true
+  },
+  {
+    "audit_id": "AUDIT-1021",
+    "timestamp": "2026-08-31 22:30:53",
+    "case_id": "NET-TEST-999",
+    "concept_tag": "VLAN & Trunking",
+    "severity": "High",
+    "ai_diagnosis": {
+      "root_cause": "Test fault",
+      "confidence": 0.95
+    },
+    "human_decision": "Accepted",
+    "operator_id": "TEST_OPERATOR",
+    "operator_notes": "Unit test execution verification.",
+    "deployed_fix": [
+      "configure terminal",
+      "no shutdown"
+    ],
+    "verification_status": "Verified Working",
+    "agreement_match": true
+  },
+  {
+    "audit_id": "AUDIT-1022",
+    "timestamp": "2026-08-31 22:33:17",
+    "case_id": "NET-001",
+    "concept_tag": "VLAN & Trunking",
+    "severity": "High",
+    "ai_diagnosis": {
+      "case_id": "NET-001",
+      "root_cause": "Interface GigabitEthernet0/0.30 is in an 'administratively down' shutdown state.",
+      "osi_layer": "Layer 3",
+      "confidence": 0.96,
+      "confidence_rating": "High",
+      "evidence": [
+        "GigabitEthernet0/0.30  192.168.30.1    YES manual administratively down line protocol is down"
+      ],
+      "next_command": "show ip route | show ip interface brief | show ip nat translations",
+      "fix_steps": [
+        "configure terminal",
+        "interface GigabitEthernet0/0.30",
+        "no shutdown",
+        "end",
+        "write memory"
+      ],
+      "explanation": "Diagnostic analysis verified against Cisco IOS CLI output on Router R1. Failure isolates to Layer 3.",
+      "potential_side_effects": "Re-convergence or momentary frame drops possible while routing/switching protocols update state."
+    },
+    "human_decision": "Accepted",
+    "operator_id": "NET_ENG_412",
+    "operator_notes": "Verified in Cisco Packet Tracer: G0/0.20 was shutdown. Approving no shutdown fix.",
+    "deployed_fix": [
+      "configure terminal",
+      "interface GigabitEthernet0/0.30",
+      "no shutdown",
+      "end",
+      "write memory"
+    ],
+    "verification_status": "Verified Working",
+    "agreement_match": true
   }
 ]
