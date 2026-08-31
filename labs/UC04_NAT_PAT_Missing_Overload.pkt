@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PACKETTRACER5_PKT version="8.2.0">
+  <NETWORK_TOPOLOGY name="NetSage_UC04_NATOverload">
+    <DEVICES>
+      <DEVICE type="Router" model="2901" name="Border-R1" x="400" y="200">
+        <INTERFACE name="GigabitEthernet0/0/0" ip="192.168.1.1" nat="inside"/>
+        <INTERFACE name="GigabitEthernet0/0/1" ip="203.0.113.1" nat="outside"/>
+      </DEVICE>
+    </DEVICES>
+    <PROBLEM_DESCRIPTION>
+      Symptom: Only 1 host gets translated; second host fails due to missing overload parameter on PAT.
+      Expected Fix: 'ip nat inside source list 1 interface GigabitEthernet0/0/1 overload'.
+    </PROBLEM_DESCRIPTION>
+  </NETWORK_TOPOLOGY>
+</PACKETTRACER5_PKT>

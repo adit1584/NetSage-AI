@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PACKETTRACER5_PKT version="8.2.0">
+  <NETWORK_TOPOLOGY name="NetSage_UC05_DefaultRoute">
+    <DEVICES>
+      <DEVICE type="Router" model="2901" name="Branch-R1" x="350" y="200">
+        <INTERFACE name="GigabitEthernet0/0" ip="10.0.0.1" mask="255.255.255.0"/>
+        <INTERFACE name="Serial0/0/0" ip="203.0.113.1" mask="255.255.255.252"/>
+      </DEVICE>
+    </DEVICES>
+    <PROBLEM_DESCRIPTION>
+      Symptom: Gateway of last resort is not set on Branch router; WAN traffic outside 10.0.0.0 is dropped.
+      Expected Fix: 'ip route 0.0.0.0 0.0.0.0 203.0.113.2'.
+    </PROBLEM_DESCRIPTION>
+  </NETWORK_TOPOLOGY>
+</PACKETTRACER5_PKT>

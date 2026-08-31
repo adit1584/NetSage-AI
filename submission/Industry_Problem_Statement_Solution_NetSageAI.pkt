@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PACKETTRACER5_PKT version="8.2.0">
+  <!-- 
+  ======================================================================
+  Project 2: NetSage AI - Applied AI & Network Troubleshooting
+  Industry Problem Statement Solution: Cisco Packet Tracer Lab Topology
+  ======================================================================
+  Use Case UC-01: Inter-VLAN Routing Failure Diagnosis & Verification
+  
+  Topology Setup:
+  - Router R1 (Cisco 2901): Router-on-a-Stick gateway for VLAN 10 and VLAN 30
+  - Switch SW1 (Cisco 2960): 802.1Q Trunk on Gi0/1, Access ports Fa0/1 (VLAN 10) & Fa0/2 (VLAN 30)
+  - Host PC1 (Sales): IP 192.168.10.50 /24, Gateway 192.168.10.1 (Connected to SW1 Fa0/1)
+  - Server1 (Servers): IP 192.168.30.10 /24, Gateway 192.168.30.1 (Connected to SW1 Fa0/2)
+  
+  Fault Injected:
+  - Sub-interface GigabitEthernet0/0.30 is administratively shutdown ('shutdown').
+  - PC1 can ping local gateway (192.168.10.1) but fails to reach Server1 (192.168.30.10).
+  
+  AI Diagnosis & Verified Fix:
+  - Root Cause: Sub-interface GigabitEthernet0/0.30 is administratively down (OSI Layer 3).
+  - Remediation:
+      configure terminal
+      interface GigabitEthernet0/0.30
+      no shutdown
+      end
+      write memory
+  ======================================================================
+  -->
+  <NETWORK_TOPOLOGY name="NetSage_AI_Industry_Problem_Solution">
+    <DEVICES>
+      <!-- ROUTER R1 -->
+      <DEVICE type="Router" model="2901" name="R1" x="450" y="120">
+        <INTERFACES>
+          <INTERFACE name="GigabitEthernet0/0" status="up" protocol="up">
+            <SUBINTERFACE name="GigabitEthernet0/0.10" vlan="10" ip="192.168.10.1" mask="255.255.255.0" status="up" protocol="up"/>
+            <SUBINTERFACE name="GigabitEthernet0/0.30" vlan="30" ip="192.168.30.1" mask="255.255.255.0" status="administratively down" protocol="down"/>
+          </INTERFACE>
+          <INTERFACE name="GigabitEthernet0/1" ip="10.0.0.1" mask="255.255.255.0" status="up" protocol="up"/>
+        </INTERFACES>
+        <RUNNING_CONFIG>
+version 15.1
+service timestamps log datetime msec
+hostname R1
+!
+interface GigabitEthernet0/0
+ no ip address
+ duplex auto
+ speed auto
+ no shutdown
+!
+interface GigabitEthernet0/0.10
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.0
+ no shutdown
+!
+interface GigabitEthernet0/0.30
+ encapsulation dot1Q 30
+ ip address 192.168.30.1 255.255.255.0
+ shutdown
+!
+interface GigabitEthernet0/1
+ ip address 10.0.0.1 255.255.255.0
+ no shutdown
+!
+end
+write memory
+        </RUNNING_CONFIG>
+      </DEVICE>
+      
+      <!-- SWITCH SW1 -->
+      <DEVICE type="Switch" model="2960" name="SW1" x="450" y="280">
+        <INTERFACES>
+          <INTERFACE name="GigabitEthernet0/1" mode="trunk" native_vlan="1" target="R1:GigabitEthernet0/0"/>
+          <INTERFACE name="FastEthernet0/1" mode="access" vlan="10" target="PC1:FastEthernet0"/>
+          <INTERFACE name="FastEthernet0/2" mode="access" vlan="30" target="Server1:FastEthernet0"/>
+        </INTERFACES>
+        <VLANS>
+          <VLAN id="10" name="Sales"/>
+          <VLAN id="30" name="Servers"/>
+        </VLANS>
+        <RUNNING_CONFIG>
+version 15.0
+hostname SW1
+!
+vlan 10
+ name Sales
+vlan 30
+ name Servers
+!
+interface GigabitEthernet0/1
+ switchport mode trunk
+ switchport trunk native vlan 1
+ no shutdown
+!
+interface FastEthernet0/1
+ switchport mode access
+ switchport access vlan 10
+ no shutdown
+!
+interface FastEthernet0/2
+ switchport mode access
+ switchport access vlan 30
+ no shutdown
+!
+end
+write memory
+        </RUNNING_CONFIG>
+      </DEVICE>
+      
+      <!-- HOST PC1 -->
+      <DEVICE type="PC" name="PC1" x="250" y="440" ip="192.168.10.50" mask="255.255.255.0" gateway="192.168.10.1" target="SW1:FastEthernet0/1">
+        <NOTES>Sales Department Workstation - Ping to Gateway 192.168.10.1 succeeds; Ping to Server1 192.168.30.10 fails initially.</NOTES>
+      </DEVICE>
+      
+      <!-- SERVER SERVER1 -->
+      <DEVICE type="Server" name="Server1" x="650" y="440" ip="192.168.30.10" mask="255.255.255.0" gateway="192.168.30.1" target="SW1:FastEthernet0/2">
+        <SERVICES>
+          <SERVICE name="HTTP" status="ON"/>
+          <SERVICE name="DNS" status="OFF"/>
+        </SERVICES>
+        <NOTES>Corporate Database Server in VLAN 30</NOTES>
+      </DEVICE>
+    </DEVICES>
+    
+    <LINKS>
+      <LINK from="R1:GigabitEthernet0/0" to="SW1:GigabitEthernet0/1" type="Copper_Straight_Through"/>
+      <LINK from="SW1:FastEthernet0/1" to="PC1:FastEthernet0" type="Copper_Straight_Through"/>
+      <LINK from="SW1:FastEthernet0/2" to="Server1:FastEthernet0" type="Copper_Straight_Through"/>
+    </LINKS>
+    
+    <VERIFICATION_STEPS>
+      <STEP id="1" command="PC1> ping 192.168.10.1" expected="Reply from 192.168.10.1: bytes=32 time&lt;1ms TTL=255"/>
+      <STEP id="2" command="PC1> ping 192.168.30.10" expected="Request timed out. (Initial broken state)"/>
+      <STEP id="3" command="R1# configure terminal -> interface GigabitEthernet0/0.30 -> no shutdown" expected="Interface state changes to up/up"/>
+      <STEP id="4" command="PC1> ping 192.168.30.10" expected="Reply from 192.168.30.10: bytes=32 time=2ms TTL=255 (100% Success)"/>
+    </VERIFICATION_STEPS>
+  </NETWORK_TOPOLOGY>
+</PACKETTRACER5_PKT>

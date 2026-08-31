@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PACKETTRACER5_PKT version="8.2.0">
+  <NETWORK_TOPOLOGY name="NetSage_UC02_NativeVLAN">
+    <DEVICES>
+      <DEVICE type="Switch" model="2960" name="SW1" x="300" y="250">
+        <INTERFACE name="GigabitEthernet0/1" mode="trunk" native_vlan="10" target="SW2:GigabitEthernet0/1"/>
+      </DEVICE>
+      <DEVICE type="Switch" model="2960" name="SW2" x="500" y="250">
+        <INTERFACE name="GigabitEthernet0/1" mode="trunk" native_vlan="20" target="SW1:GigabitEthernet0/1"/>
+      </DEVICE>
+    </DEVICES>
+    <PROBLEM_DESCRIPTION>
+      Symptom: Native VLAN mismatch CDP error on Gi0/1 between SW1 (VLAN 10) and SW2 (VLAN 20).
+      Expected Fix: Set Native VLAN to 1 on both switches ('switchport trunk native vlan 1').
+    </PROBLEM_DESCRIPTION>
+  </NETWORK_TOPOLOGY>
+</PACKETTRACER5_PKT>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PACKETTRACER5_PKT version="8.2.0">
+  <NETWORK_TOPOLOGY name="NetSage_UC01_InterVLAN">
+    <DEVICES>
+      <DEVICE type="Router" model="2901" name="R1" x="400" y="150">
+        <INTERFACE name="GigabitEthernet0/0" status="up" protocol="up">
+          <SUBINTERFACE name="GigabitEthernet0/0.10" vlan="10" ip="192.168.10.1" mask="255.255.255.0" status="up"/>
+          <SUBINTERFACE name="GigabitEthernet0/0.30" vlan="30" ip="192.168.30.1" mask="255.255.255.0" status="administratively down"/>
+        </INTERFACE>
+        <RUNNING_CONFIG>
+version 15.1
+service timestamps log datetime msec
+hostname R1
+!
+interface GigabitEthernet0/0
+ no ip address
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0.10
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.0
+!
+interface GigabitEthernet0/0.30
+ encapsulation dot1Q 30
+ ip address 192.168.30.1 255.255.255.0
+ shutdown
+!
+end
+        </RUNNING_CONFIG>
+      </DEVICE>
+      <DEVICE type="Switch" model="2960" name="SW1" x="400" y="300">
+        <INTERFACE name="GigabitEthernet0/1" mode="trunk" native_vlan="1" target="R1:GigabitEthernet0/0"/>
+        <INTERFACE name="FastEthernet0/1" mode="access" vlan="10" target="PC1:FastEthernet0"/>
+        <INTERFACE name="FastEthernet0/2" mode="access" vlan="30" target="Server1:FastEthernet0"/>
+        <VLANS>
+          <VLAN id="10" name="Sales"/>
+          <VLAN id="30" name="Servers"/>
+        </VLANS>
+      </DEVICE>
+      <DEVICE type="PC" name="PC1" x="250" y="450" ip="192.168.10.50" mask="255.255.255.0" gateway="192.168.10.1"/>
+      <DEVICE type="Server" name="Server1" x="550" y="450" ip="192.168.30.10" mask="255.255.255.0" gateway="192.168.30.1"/>
+    </DEVICES>
+    <PROBLEM_DESCRIPTION>
+      Symptom: PC1 in VLAN 10 cannot reach Server1 in VLAN 30. Local gateway ping to 192.168.10.1 succeeds.
+      Expected Fix: Enable sub-interface GigabitEthernet0/0.30 with 'no shutdown'.
+    </PROBLEM_DESCRIPTION>
+  </NETWORK_TOPOLOGY>
+</PACKETTRACER5_PKT>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PACKETTRACER5_PKT version="8.2.0">
+  <NETWORK_TOPOLOGY name="NetSage_UC03_DHCPRelay">
+    <DEVICES>
+      <DEVICE type="Router" model="2901" name="R1" x="400" y="150">
+        <INTERFACE name="GigabitEthernet0/0.20" vlan="20" ip="192.168.20.1" mask="255.255.255.0"/>
+        <INTERFACE name="GigabitEthernet0/0.100" vlan="100" ip="192.168.100.1" mask="255.255.255.0"/>
+      </DEVICE>
+      <DEVICE type="Server" name="DHCP-Server" ip="192.168.100.10" mask="255.255.255.0" gateway="192.168.100.1"/>
+      <DEVICE type="PC" name="PC2" ip="DHCP_REQUEST"/>
+    </DEVICES>
+    <PROBLEM_DESCRIPTION>
+      Symptom: PC2 in VLAN 20 receives APIPA 169.254.x.x because Router R1 lacks ip helper-address.
+      Expected Fix: 'interface GigabitEthernet0/0.20' -> 'ip helper-address 192.168.100.10'.
+    </PROBLEM_DESCRIPTION>
+  </NETWORK_TOPOLOGY>
+</PACKETTRACER5_PKT>

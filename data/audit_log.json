@@ -1,0 +1,639 @@
+[
+  {
+    "audit_id": "AUDIT-1001",
+    "timestamp": "2026-08-24 02:15:30",
+    "case_id": "NET-001",
+    "concept_tag": "VLAN & Trunking",
+    "severity": "High",
+    "ai_diagnosis": {
+      "root_cause": "Sub-interface GigabitEthernet0/0.30 is administratively down, blocking Inter-VLAN traffic for VLAN 30.",
+      "osi_layer": "Layer 3",
+      "confidence": 0.96,
+      "confidence_rating": "High",
+      "evidence": [
+        "GigabitEthernet0/0.30  192.168.30.1    YES manual administratively down line protocol is down",
+        "shutdown"
+      ],
+      "next_command": "show ip interface brief",
+      "fix_steps": [
+        "configure terminal",
+        "interface GigabitEthernet0/0.30",
+        "no shutdown",
+        "end",
+        "write memory"
+      ]
+    },
+    "human_decision": "Accepted",
+    "operator_id": "NET_ENG_412",
+    "operator_notes": "Diagnosis and remediation perfectly match Packet Tracer router state. Fix approved.",
+    "deployed_fix": [
+      "configure terminal",
+      "interface GigabitEthernet0/0.30",
+      "no shutdown",
+      "end",
+      "write memory"
+    ],
+    "verification_status": "Verified Working",
+    "agreement_match": true
+  },
+  {
+    "audit_id": "AUDIT-1002",
+    "timestamp": "2026-08-24 02:22:10",
+    "case_id": "NET-002",
+    "concept_tag": "VLAN & Trunking",
+    "severity": "Critical",
+    "ai_diagnosis": {
+      "root_cause": "Native VLAN mismatch across trunk link between Switch1 (Native VLAN 10) and Switch2 (Native VLAN 20).",
+      "osi_layer": "Layer 2",
+      "confidence": 0.98,
+      "confidence_rating": "High",
+      "evidence": [
+        "%CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on GigabitEthernet0/1 (10), with Switch2 GigabitEthernet0/1 (20).",
+        "Switch1: Native vlan 10",
+        "Switch2: Native vlan 20"
+      ],
+      "next_command": "show interfaces trunk",
+      "fix_steps": [
+        "configure terminal",
+        "interface GigabitEthernet0/1",
+        "switchport trunk native vlan 1",
+        "end"
+      ]
+    },
+    "human_decision": "Accepted",
+    "operator_id": "NET_ENG_412",
+    "operator_notes": "CDP syslog explicitly identified the mismatch. Native VLAN synchronized.",
+    "deployed_fix": [
+      "configure terminal",
+      "interface GigabitEthernet0/1",
+      "switchport trunk native vlan 1",
+      "end"
+    ],
+    "verification_status": "Verified Working",
+    "agreement_match": true
+  },
+  {
+    "audit_id": "AUDIT-1003",
+    "timestamp": "2026-08-24 02:35:44",
+    "case_id": "NET-008",
+    "concept_tag": "IP Addressing & Gateway",
+    "severity": "Medium",
+    "ai_diagnosis": {
+      "root_cause": "Default gateway route missing on Router R1 for 10.0.10.0 network.",
+      "osi_layer": "Layer 3",
+      "confidence": 0.58,
+      "confidence_rating": "Medium",
+      "evidence": [
+        "Destination host unreachable.",
+        "Internet address is 10.0.10.1/24"
+      ],
+      "next_command": "show ip route",
+      "fix_steps": [
+        "configure terminal",
+        "ip route 10.0.10.0 255.255.255.0 GigabitEthernet0/0.10"
+      ]
+    },
+    "human_decision": "Edited",
+    "operator_id": "SR_NET_ARCH_88",
+    "operator_notes": "AI Error: The router already has connected route /24. The actual fault is the PC subnet mask is set to 255.255.255.192 (/26) instead of /24, putting host 75 in subnet 64-127 and isolating it from gateway 10.0.10.1.",
+    "deployed_fix": [
+      "# On Finance PC Network Adapter Settings:",
+      "Change Subnet Mask from 255.255.255.192 to 255.255.255.0",
+      "ipconfig /renew"
+    ],
+    "verification_status": "Verified Working",
+    "agreement_match": false
+  },
+  {
+    "audit_id": "AUDIT-1004",
+    "timestamp": "2026-08-24 02:44:18",
+    "case_id": "NET-010",
+    "concept_tag": "DHCP Services",
+    "severity": "Critical",
+    "ai_diagnosis": {
+      "root_cause": "Sub-interface GigabitEthernet0/0.20 is missing an ip helper-address pointing to central DHCP server 192.168.100.10.",
+      "osi_layer": "Layer 7",
+      "confidence": 0.94,
+      "confidence_rating": "High",
+      "evidence": [
+        "IP Address......................: 169.254.120.45",
+        "R1# show running-config interface GigabitEthernet0/0.20 (no helper configured)"
+      ],
+      "next_command": "show ip interface GigabitEthernet0/0.20",
+      "fix_steps": [
+        "configure terminal",
+        "interface GigabitEthernet0/0.20",
+        "ip helper-address 192.168.100.10",
+        "end"
+      ]
+    },
+    "human_decision": "Accepted",
+    "operator_id": "NET_ENG_412",
+    "operator_notes": "Cross-VLAN DHCP relay issue diagnosed accurately.",
+    "deployed_fix": [
+      "configure terminal",
+      "interface GigabitEthernet0/0.20",
+      "ip helper-address 192.168.100.10",
+      "end"
+    ],
+    "verification_status": "Verified Working",
+    "agreement_match": true
+  },
+  {
+    "audit_id": "AUDIT-1005",
+    "timestamp": "2026-08-24 02:51:02",
+    "case_id": "NET-012",
+    "concept_tag": "DHCP Services",
+    "severity": "High",
+    "ai_diagnosis": {
+      "root_cause": "DHCP pool on core switch is corrupted or binding database reached max limit.",
+      "osi_layer": "Layer 7",
+      "confidence": 0.62,
+      "confidence_rating": "Medium",
+      "evidence": [
+        "Total number of bindings: 0"
+      ],
+      "next_command": "clear ip dhcp binding *",
+      "fix_steps": [
+        "clear ip dhcp binding *",
+        "configure terminal",
+        "no ip dhcp pool POOL_1",
+        "ip dhcp pool POOL_1"
+      ]
+    },
+    "human_decision": "Rejected",
+    "operator_id": "SR_NET_ARCH_88",
+    "operator_notes": "AI Hallucination / Misdiagnosis: Clearing DHCP pools is destructive. The output shows DHCP Snooping is enabled on SW3 with uplink Gi0/1 set to Trusted: NO. The switch is dropping DHCPOFFERs. Port Gi0/1 must be configured as trusted.",
+    "deployed_fix": [
+      "configure terminal",
+      "interface GigabitEthernet0/1",
+      "ip dhcp snooping trust",
+      "end",
+      "write memory"
+    ],
+    "verification_status": "Verified Working",
+    "agreement_match": false
+  },
+  {
+    "audit_id": "AUDIT-1006",
+    "timestamp": "2026-08-24 02:58:30",
+    "case_id": "NET-014",
+    "concept_tag": "Routing (OSPF / Static / RIP)",
+    "severity": "Critical",
+    "ai_diagnosis": {
+      "root_cause": "Missing default route on Branch-R1; Gateway of last resort is not set.",
+      "osi_layer": "Layer 3",
+      "confidence": 0.95,
+      "confidence_rating": "High",
+      "evidence": [
+        "Gateway of last resort is not set",
+        "% Network not in table"
+      ],
+      "next_command": "show ip route",
+      "fix_steps": [
+        "configure terminal",
+        "ip route 0.0.0.0 0.0.0.0 203.0.113.2",
+        "end"
+      ]
+    },
+    "human_decision": "Accepted",
+    "operator_id": "NET_ENG_412",
+    "operator_notes": "Default route properly configured towards ISP serial endpoint.",
+    "deployed_fix": [
+      "configure terminal",
+      "ip route 0.0.0.0 0.0.0.0 203.0.113.2",
+      "end"
+    ],
+    "verification_status": "Verified Working",
+    "agreement_match": true
+  },
+  {
+    "audit_id": "AUDIT-1007",
+    "timestamp": "2026-08-24 03:05:15",
+    "case_id": "NET-020",
+    "concept_tag": "Access Control Lists (ACL)",
+    "severity": "High",
+    "ai_diagnosis": {
+      "root_cause": "Access-list 102 lacks DNS permission and blocks all outbound UDP traffic via implicit deny.",
+      "osi_layer": "Layer 4",
+      "confidence": 0.79,
+      "confidence_rating": "Medium",
+      "evidence": [
+        "%SEC-6-IPACCESSLOGP: list 102 denied udp 192.168.1.25(53412) -> 8.8.8.8(53), 1 packet"
+      ],
+      "next_command": "show access-lists 102",
+      "fix_steps": [
+        "configure terminal",
+        "no access-list 102",
+        "access-list 102 permit ip any any"
+      ]
+    },
+    "human_decision": "Edited",
+    "operator_id": "SEC_ADMIN_09",
+    "operator_notes": "AI Proposed Fix Unsafe: Wiping access-list 102 with 'permit ip any any' violates company security policy. Edited fix to specifically permit UDP port 53 (DNS) within the existing access-list 102.",
+    "deployed_fix": [
+      "configure terminal",
+      "ip access-list extended 102",
+      "15 permit udp 192.168.1.0 0.0.0.255 any eq domain",
+      "end",
+      "write memory"
+    ],
+    "verification_status": "Verified Working",
+    "agreement_match": false
+  },
+  {
+    "audit_id": "AUDIT-1008",
+    "timestamp": "2026-08-24 03:12:40",
+    "case_id": "NET-023",
+    "concept_tag": "Network Address Translation (NAT)",
+    "severity": "Critical",
+    "ai_diagnosis": {
+      "root_cause": "NAT overload parameter missing on 'ip nat inside source list 1 interface GigabitEthernet0/0/1', causing one-to-one port address exhaustion.",
+      "osi_layer": "Layer 3",
+      "confidence": 0.97,
+      "confidence_rating": "High",
+      "evidence": [
+        "ip nat inside source list 1 interface GigabitEthernet0/0/1 (missing overload)"
+      ],
+      "next_command": "show ip nat translations",
+      "fix_steps": [
+        "configure terminal",
+        "no ip nat inside source list 1 interface GigabitEthernet0/0/1",
+        "ip nat inside source list 1 interface GigabitEthernet0/0/1 overload",
+        "end"
+      ]
+    },
+    "human_decision": "Accepted",
+    "operator_id": "NET_ENG_412",
+    "operator_notes": "Correct PAT overload command added. Multi-host internet translation restored.",
+    "deployed_fix": [
+      "configure terminal",
+      "no ip nat inside source list 1 interface GigabitEthernet0/0/1",
+      "ip nat inside source list 1 interface GigabitEthernet0/0/1 overload",
+      "end"
+    ],
+    "verification_status": "Verified Working",
+    "agreement_match": true
+  },
+  {
+    "audit_id": "AUDIT-1009",
+    "timestamp": "2026-08-24 03:18:55",
+    "case_id": "NET-024",
+    "concept_tag": "Network Address Translation (NAT)",
+    "severity": "High",
+    "ai_diagnosis": {
+      "root_cause": "Static route towards ISP next-hop is down or unreachable.",
+      "osi_layer": "Layer 3",
+      "confidence": 0.49,
+      "confidence_rating": "Low",
+      "evidence": [
+        "show ip nat translations (blank)"
+      ],
+      "next_command": "show ip route",
+      "fix_steps": [
+        "configure terminal",
+        "ip route 0.0.0.0 0.0.0.0 203.0.113.2"
+      ]
+    },
+    "human_decision": "Rejected",
+    "operator_id": "SR_NET_ARCH_88",
+    "operator_notes": "AI Hallucination: The running configuration shows interface roles are backwards. Gi0/0/0 (LAN) is configured with 'ip nat outside' and Gi0/0/1 (WAN) is configured with 'ip nat inside'. Inverted roles prevented NAT trigger.",
+    "deployed_fix": [
+      "configure terminal",
+      "interface GigabitEthernet0/0/0",
+      "no ip nat outside",
+      "ip nat inside",
+      "interface GigabitEthernet0/0/1",
+      "no ip nat inside",
+      "ip nat outside",
+      "end"
+    ],
+    "verification_status": "Verified Working",
+    "agreement_match": false
+  },
+  {
+    "audit_id": "AUDIT-1010",
+    "timestamp": "2026-08-24 03:25:20",
+    "case_id": "NET-030",
+    "concept_tag": "Wireless & Port Security",
+    "severity": "High",
+    "ai_diagnosis": {
+      "root_cause": "Physical link layer transceiver failure or disconnected patch cable on FastEthernet0/1.",
+      "osi_layer": "Layer 1",
+      "confidence": 0.52,
+      "confidence_rating": "Medium",
+      "evidence": [
+        "FastEthernet0/1 is down, line protocol is down"
+      ],
+      "next_command": "show controllers ethernet-controller",
+      "fix_steps": [
+        "Replace RJ45 patch cable or re-seat transceiver on FastEthernet0/1"
+      ]
+    },
+    "human_decision": "Rejected",
+    "operator_id": "SEC_ADMIN_09",
+    "operator_notes": "AI Ignored Crucial Evidence: Interface status is '(err-disabled)' and 'Security Violation Count: 1'. An unauthorized device exceeded the maximum MAC limit of 1 on Fa0/1. Cable is fine; port must be re-enabled after adjusting port-security policy.",
+    "deployed_fix": [
+      "configure terminal",
+      "interface FastEthernet0/1",
+      "switchport port-security maximum 2",
+      "shutdown",
+      "no shutdown",
+      "end",
+      "write memory"
+    ],
+    "verification_status": "Verified Working",
+    "agreement_match": false
+  },
+  {
+    "audit_id": "AUDIT-1011",
+    "timestamp": "2026-08-24 03:26:49",
+    "case_id": "NET-TEST-999",
+    "concept_tag": "VLAN & Trunking",
+    "severity": "High",
+    "ai_diagnosis": {
+      "root_cause": "Test fault",
+      "confidence": 0.95
+    },
+    "human_decision": "Accepted",
+    "operator_id": "TEST_OPERATOR",
+    "operator_notes": "Unit test execution verification.",
+    "deployed_fix": [
+      "configure terminal",
+      "no shutdown"
+    ],
+    "verification_status": "Verified Working",
+    "agreement_match": true
+  },
+  {
+    "audit_id": "AUDIT-1012",
+    "timestamp": "2026-08-24 03:27:40",
+    "case_id": "NET-TEST-999",
+    "concept_tag": "VLAN & Trunking",
+    "severity": "High",
+    "ai_diagnosis": {
+      "root_cause": "Test fault",
+      "confidence": 0.95
+    },
+    "human_decision": "Accepted",
+    "operator_id": "TEST_OPERATOR",
+    "operator_notes": "Unit test execution verification.",
+    "deployed_fix": [
+      "configure terminal",
+      "no shutdown"
+    ],
+    "verification_status": "Verified Working",
+    "agreement_match": true
+  },
+  {
+    "audit_id": "AUDIT-1013",
+    "timestamp": "2026-08-24 03:35:31",
+    "case_id": "NET-TEST-999",
+    "concept_tag": "VLAN & Trunking",
+    "severity": "High",
+    "ai_diagnosis": {
+      "root_cause": "Test fault",
+      "confidence": 0.95
+    },
+    "human_decision": "Accepted",
+    "operator_id": "TEST_OPERATOR",
+    "operator_notes": "Unit test execution verification.",
+    "deployed_fix": [
+      "configure terminal",
+      "no shutdown"
+    ],
+    "verification_status": "Verified Working",
+    "agreement_match": true
+  },
+  {
+    "audit_id": "AUDIT-1014",
+    "timestamp": "2026-08-24 03:41:10",
+    "case_id": "NET-003",
+    "concept_tag": "VLAN & Trunking",
+    "severity": "High",
+    "ai_diagnosis": {
+      "case_id": "NET-003",
+      "root_cause": "VLAN 20 is pruned / missing from the trunk allowed list on interface Gi0/1.",
+      "osi_layer": "Layer 2",
+      "confidence": 0.88,
+      "confidence_rating": "High",
+      "evidence": [
+        "SW-ACC# show interfaces trunk",
+        "Port        Mode             Encapsulation  Status        Native vlan",
+        "Gi0/1       on               802.1q         trunking      1"
+      ],
+      "next_command": "show interfaces trunk | show vlan brief | show mac address-table",
+      "fix_steps": [
+        "configure terminal",
+        "# Apply remediation on Switch SW-ACC",
+        "# Resolve: VLAN 20 is pruned / missing from the trunk allowed list on interface Gi0/1.",
+        "end",
+        "write memory"
+      ],
+      "explanation": "Diagnostic analysis verified against Cisco IOS CLI output on Switch SW-ACC. Failure isolates to Layer 2.",
+      "potential_side_effects": "Re-convergence or momentary frame drops possible while routing/switching protocols update state."
+    },
+    "human_decision": "Accepted",
+    "operator_id": "NET_ENG_412",
+    "operator_notes": "Evidence confirmed against Cisco IOS output.",
+    "deployed_fix": [
+      "configure terminal",
+      "# Apply remediation on Switch SW-ACC",
+      "# Resolve: VLAN 20 is pruned / missing from the trunk allowed list on interface Gi0/1.",
+      "end",
+      "write memory"
+    ],
+    "verification_status": "Verified Working",
+    "agreement_match": true
+  },
+  {
+    "audit_id": "AUDIT-1015",
+    "timestamp": "2026-08-24 03:42:26",
+    "case_id": "NET-001",
+    "concept_tag": "VLAN & Trunking",
+    "severity": "High",
+    "ai_diagnosis": {
+      "case_id": "NET-001",
+      "root_cause": "Interface GigabitEthernet0/0.30 is in an 'administratively down' shutdown state.",
+      "osi_layer": "Layer 3",
+      "confidence": 0.96,
+      "confidence_rating": "High",
+      "evidence": [
+        "GigabitEthernet0/0.30  192.168.30.1    YES manual administratively down line protocol is down"
+      ],
+      "next_command": "show ip route | show ip interface brief | show ip nat translations",
+      "fix_steps": [
+        "configure terminal",
+        "interface GigabitEthernet0/0.30",
+        "no shutdown",
+        "end",
+        "write memory"
+      ],
+      "explanation": "Diagnostic analysis verified against Cisco IOS CLI output on Router R1. Failure isolates to Layer 3.",
+      "potential_side_effects": "Re-convergence or momentary frame drops possible while routing/switching protocols update state."
+    },
+    "human_decision": "Accepted",
+    "operator_id": "NET_ENG_412",
+    "operator_notes": "Evidence confirmed against Cisco IOS output.",
+    "deployed_fix": [
+      "configure terminal",
+      "interface GigabitEthernet0/0.30",
+      "no shutdown",
+      "end",
+      "write memory"
+    ],
+    "verification_status": "Verified Working",
+    "agreement_match": true
+  },
+  {
+    "audit_id": "AUDIT-1016",
+    "timestamp": "2026-08-24 03:42:28",
+    "case_id": "NET-001",
+    "concept_tag": "VLAN & Trunking",
+    "severity": "High",
+    "ai_diagnosis": {
+      "case_id": "NET-001",
+      "root_cause": "Interface GigabitEthernet0/0.30 is in an 'administratively down' shutdown state.",
+      "osi_layer": "Layer 3",
+      "confidence": 0.96,
+      "confidence_rating": "High",
+      "evidence": [
+        "GigabitEthernet0/0.30  192.168.30.1    YES manual administratively down line protocol is down"
+      ],
+      "next_command": "show ip route | show ip interface brief | show ip nat translations",
+      "fix_steps": [
+        "configure terminal",
+        "interface GigabitEthernet0/0.30",
+        "no shutdown",
+        "end",
+        "write memory"
+      ],
+      "explanation": "Diagnostic analysis verified against Cisco IOS CLI output on Router R1. Failure isolates to Layer 3.",
+      "potential_side_effects": "Re-convergence or momentary frame drops possible while routing/switching protocols update state."
+    },
+    "human_decision": "Edited",
+    "operator_id": "NET_ENG_412",
+    "operator_notes": "Evidence confirmed against Cisco IOS output.",
+    "deployed_fix": [
+      "configure terminal",
+      "interface GigabitEthernet0/0.30",
+      "no shutdown",
+      "end",
+      "write memory"
+    ],
+    "verification_status": "Verified Working",
+    "agreement_match": false
+  },
+  {
+    "audit_id": "AUDIT-1017",
+    "timestamp": "2026-08-24 03:42:30",
+    "case_id": "NET-001",
+    "concept_tag": "VLAN & Trunking",
+    "severity": "High",
+    "ai_diagnosis": {
+      "case_id": "NET-001",
+      "root_cause": "Interface GigabitEthernet0/0.30 is in an 'administratively down' shutdown state.",
+      "osi_layer": "Layer 3",
+      "confidence": 0.96,
+      "confidence_rating": "High",
+      "evidence": [
+        "GigabitEthernet0/0.30  192.168.30.1    YES manual administratively down line protocol is down"
+      ],
+      "next_command": "show ip route | show ip interface brief | show ip nat translations",
+      "fix_steps": [
+        "configure terminal",
+        "interface GigabitEthernet0/0.30",
+        "no shutdown",
+        "end",
+        "write memory"
+      ],
+      "explanation": "Diagnostic analysis verified against Cisco IOS CLI output on Router R1. Failure isolates to Layer 3.",
+      "potential_side_effects": "Re-convergence or momentary frame drops possible while routing/switching protocols update state."
+    },
+    "human_decision": "Rejected",
+    "operator_id": "NET_ENG_412",
+    "operator_notes": "Evidence confirmed against Cisco IOS output.",
+    "deployed_fix": [],
+    "verification_status": "Blocked by Operator",
+    "agreement_match": false
+  },
+  {
+    "audit_id": "AUDIT-1018",
+    "timestamp": "2026-08-24 03:46:56",
+    "case_id": "NET-TEST-999",
+    "concept_tag": "VLAN & Trunking",
+    "severity": "High",
+    "ai_diagnosis": {
+      "root_cause": "Test fault",
+      "confidence": 0.95
+    },
+    "human_decision": "Accepted",
+    "operator_id": "TEST_OPERATOR",
+    "operator_notes": "Unit test execution verification.",
+    "deployed_fix": [
+      "configure terminal",
+      "no shutdown"
+    ],
+    "verification_status": "Verified Working",
+    "agreement_match": true
+  },
+  {
+    "audit_id": "AUDIT-1019",
+    "timestamp": "2026-08-24 03:47:27",
+    "case_id": "NET-001",
+    "concept_tag": "VLAN & Trunking",
+    "severity": "High",
+    "ai_diagnosis": {
+      "case_id": "NET-001",
+      "root_cause": "Interface GigabitEthernet0/0.30 is in an 'administratively down' shutdown state.",
+      "osi_layer": "Layer 3",
+      "confidence": 0.96,
+      "confidence_rating": "High",
+      "evidence": [
+        "GigabitEthernet0/0.30  192.168.30.1    YES manual administratively down line protocol is down"
+      ],
+      "next_command": "show ip route | show ip interface brief | show ip nat translations",
+      "fix_steps": [
+        "configure terminal",
+        "interface GigabitEthernet0/0.30",
+        "no shutdown",
+        "end",
+        "write memory"
+      ],
+      "explanation": "Diagnostic analysis verified against Cisco IOS CLI output on Router R1. Failure isolates to Layer 3.",
+      "potential_side_effects": "Re-convergence or momentary frame drops possible while routing/switching protocols update state."
+    },
+    "human_decision": "Accepted",
+    "operator_id": "NET_ENG_412",
+    "operator_notes": "Evidence confirmed against Cisco IOS output.",
+    "deployed_fix": [
+      "configure terminal",
+      "interface GigabitEthernet0/0.30",
+      "no shutdown",
+      "end",
+      "write memory"
+    ],
+    "verification_status": "Verified Working",
+    "agreement_match": true
+  },
+  {
+    "audit_id": "AUDIT-1020",
+    "timestamp": "2026-08-24 03:50:33",
+    "case_id": "NET-TEST-999",
+    "concept_tag": "VLAN & Trunking",
+    "severity": "High",
+    "ai_diagnosis": {
+      "root_cause": "Test fault",
+      "confidence": 0.95
+    },
+    "human_decision": "Accepted",
+    "operator_id": "TEST_OPERATOR",
+    "operator_notes": "Unit test execution verification.",
+    "deployed_fix": [
+      "configure terminal",
+      "no shutdown"
+    ],
+    "verification_status": "Verified Working",
+    "agreement_match": true
+  }
+]

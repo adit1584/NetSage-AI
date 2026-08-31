@@ -1,0 +1,38 @@
+{
+  "system_name": "NetSage AI",
+  "version": "1.0.0",
+  "description": "Automated Network Diagnostic Platform with Human-in-the-Loop Verification",
+  "confidence_thresholds": {
+    "high": 0.80,
+    "medium": 0.50,
+    "low": 0.0
+  },
+  "osi_layers": [
+    {"layer": "Layer 1", "name": "Physical", "scope": "Cabling, SFP transceivers, port power, physical link state"},
+    {"layer": "Layer 2", "name": "Data Link", "scope": "VLANs, 802.1Q Trunks, STP, Port Security, MAC tables, DTP"},
+    {"layer": "Layer 3", "name": "Network", "scope": "IPv4/IPv6 addressing, Subnets, Gateways, Routing protocols (OSPF, RIP, Static), NAT/PAT"},
+    {"layer": "Layer 4", "name": "Transport", "scope": "TCP/UDP port filtering, Access Control Lists (ACLs), TCP MSS/MTU"},
+    {"layer": "Layer 7", "name": "Application", "scope": "DHCP services, DNS resolution, HTTP/HTTPS, SSH/Telnet management"}
+  ],
+  "severity_levels": {
+    "Critical": "Total network segment isolation, default gateway failure, routing blackout",
+    "High": "Inter-VLAN breakdown, DHCP service outage, NAT communication failure",
+    "Medium": "Single host misconfiguration, ACL partial blocking, MTU mismatch",
+    "Low": "Management interface unreachable, cosmetic syslog warning"
+  },
+  "supported_concepts": [
+    "VLAN & Trunking",
+    "IP Addressing & Gateway",
+    "DHCP Services",
+    "Routing (OSPF / Static / RIP)",
+    "Access Control Lists (ACL)",
+    "Network Address Translation (NAT)",
+    "DNS & Applications",
+    "Wireless & Port Security"
+  ],
+  "human_review_actions": [
+    "Approve & Deploy Fix",
+    "Edit Commands & Deploy",
+    "Reject (Flag False Positive)"
+  ]
+}
